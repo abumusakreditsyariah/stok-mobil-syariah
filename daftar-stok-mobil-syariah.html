@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daftar Stok Mobil Eksternal — Abu Musa Kredit Syariah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0B0B0B;
+    --ink2:#1C1C1C;
+    --red:#FF1F1F;
+    --red-dark:#C81414;
+    --green:#7E9A3C;
+    --green-light:#A5C64E;
+    --bg:#F7F7F5;
+    --panel:#FFFFFF;
+    --line:#E4E3E0;
+    --text:#1A1A1A;
+    --muted:#6B6B6B;
+    --promo-bg:#F4F8E7;
+    --promo-border:#7E9A3C;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ===== Header ===== */
+  .masthead{
+    background:linear-gradient(180deg,var(--ink) 0%,var(--ink2) 100%);
+    padding:34px 40px 28px;
+    color:#fff;
+    position:relative;
+  }
+  .masthead::after{
+    content:"";
+    display:block;
+    height:3px;
+    margin-top:22px;
+    background:linear-gradient(90deg,var(--red-dark) 0%,var(--red) 50%,var(--red-dark) 100%);
+  }
+  .masthead-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    flex-wrap:wrap;
+    gap:16px;
+  }
+  .brand-name{
+    font-family:'Source Serif 4',serif;
+    font-weight:700;
+    font-size:30px;
+    letter-spacing:0.2px;
+    margin:0;
+  }
+  .brand-tag{
+    margin:6px 0 0;
+    font-size:14px;
+    color:#C9D3DA;
+    font-weight:500;
+  }
+  .masthead-meta{
+    text-align:right;
+    font-size:13px;
+    line-height:1.7;
+    color:#DCE3E8;
+  }
+  .masthead-meta strong{
+    color:#fff;
+    font-weight:600;
+  }
+  .doc-title{
+    margin:22px 0 0;
+    font-size:13px;
+    text-transform:uppercase;
+    letter-spacing:1.4px;
+    color:var(--green-light);
+    font-weight:700;
+  }
+
+  /* ===== Toolbar ===== */
+  .toolbar{
+    max-width:1400px;
+    margin:22px auto 0;
+    padding:0 24px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:12px;
+  }
+  .search-wrap{
+    position:relative;
+  }
+  #searchInput{
+    width:300px;
+    max-width:60vw;
+    padding:10px 14px 10px 36px;
+    border:1px solid var(--line);
+    border-radius:6px;
+    font-size:14px;
+    font-family:inherit;
+    background:var(--panel) url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="%236B7178" stroke-width="2"><circle cx="6.5" cy="6.5" r="5"/><line x1="10.2" y1="10.2" x2="15" y2="15"/></svg>') no-repeat 10px center;
+    outline:none;
+    color:var(--text);
+  }
+  #searchInput:focus{
+    border-color:var(--red);
+    box-shadow:0 0 0 3px rgba(255,31,31,0.12);
+  }
+  .row-count{
+    font-size:13px;
+    color:var(--muted);
+  }
+  .legend{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-size:12.5px;
+    color:var(--muted);
+  }
+  .legend-swatch{
+    width:11px;height:11px;border-radius:3px;
+    background:var(--promo-bg);
+    border:1px solid var(--promo-border);
+    display:inline-block;
+  }
+
+  /* ===== Table container ===== */
+  .table-wrap{
+    max-width:1400px;
+    margin:14px auto 40px;
+    padding:0 24px 24px;
+  }
+  .table-panel{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:8px;
+    overflow:hidden;
+    box-shadow:0 1px 2px rgba(18,40,61,0.04);
+  }
+  table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:13.5px;
+  }
+  thead th{
+    position:sticky;
+    top:0;
+    background:var(--ink);
+    color:#fff;
+    font-weight:600;
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:0.5px;
+    padding:12px 10px;
+    text-align:left;
+    z-index:2;
+    border-bottom:2px solid var(--red);
+  }
+  thead tr.tenor-row th{
+    background:var(--ink2);
+    font-size:11px;
+    letter-spacing:0.6px;
+    top:41px;
+    border-bottom:2px solid var(--red);
+    border-top:1px solid rgba(255,255,255,0.12);
+  }
+  thead th.group{
+    text-align:center;
+    border-left:1px solid rgba(255,255,255,0.15);
+  }
+  th.num,td.num{
+    text-align:right;
+    font-variant-numeric:tabular-nums;
+  }
+  tbody td{
+    padding:9px 10px;
+    border-bottom:1px solid var(--line);
+    color:var(--text);
+    vertical-align:middle;
+  }
+  tbody tr:nth-child(even){
+    background:#FAFAF8;
+  }
+  tbody tr:hover{
+    background:#F0F4F6;
+  }
+  .kode{
+    font-weight:700;
+    color:var(--ink);
+    font-variant-numeric:tabular-nums;
+  }
+  .type-cell{
+    font-weight:600;
+  }
+  .trans-badge{
+    display:inline-block;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:0.3px;
+    padding:2px 7px;
+    border-radius:4px;
+  }
+  .trans-matic{
+    background:#FFE8E8;
+    color:#B31414;
+  }
+  .trans-manual{
+    background:#EEF2E1;
+    color:#5C7328;
+  }
+  .tdp{
+    font-weight:700;
+    color:var(--ink);
+  }
+  tr.promo{
+    background:var(--promo-bg) !important;
+    box-shadow:inset 3px 0 0 var(--promo-border);
+  }
+  tr.promo td{
+    font-weight:600;
+  }
+  .promo-tag{
+    display:inline-block;
+    margin-left:6px;
+    font-size:10px;
+    font-weight:800;
+    letter-spacing:0.4px;
+    color:#fff;
+    background:var(--red);
+    padding:1px 6px;
+    border-radius:3px;
+    vertical-align:middle;
+  }
+  .dash{
+    color:#B7BCC2;
+  }
+  tr.hidden{
+    display:none;
+  }
+
+  /* ===== Footer ===== */
+  .footnote{
+    max-width:1400px;
+    margin:0 auto 40px;
+    padding:0 24px;
+    font-size:12px;
+    color:var(--muted);
+    line-height:1.7;
+    border-top:1px solid var(--line);
+    padding-top:16px;
+  }
+  .footnote strong{color:var(--text);}
+
+  @media print{
+    #searchInput,.legend{display:none;}
+    thead th{position:static;}
+    body{background:#fff;}
+  }
+
+  @media (max-width:700px){
+    .masthead{padding:24px 20px;}
+    .masthead-meta{text-align:left;}
+    .masthead-top{flex-direction:column;align-items:flex-start;}
+    table{font-size:12px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-top">
+    <div>
+      <p class="brand-name">Abu Musa Kredit Syariah</p>
+      <p class="brand-tag">Kredit Mobil Syariah Tanpa Riba — Solusi Kepemilikan Kendaraan Tanpa Riba</p>
+    </div>
+    <div class="masthead-meta">
+      <div>Info &amp; Pemesanan: <strong>WhatsApp 0877-4167-2766</strong></div>
+      <div>@abumusakreditsyariah</div>
+    </div>
+  </div>
+  <p class="doc-title">Daftar Stok Mobil Eksternal</p>
+</header>
+
+<div class="toolbar">
+  <div class="search-wrap">
+    <input id="searchInput" type="text" placeholder="Cari kode, tipe, atau lokasi..." oninput="filterTable()">
+  </div>
+  <div class="legend">
+    <span class="legend-swatch"></span> Unit promo / harga khusus
+    <span class="row-count" id="rowCount" style="margin-left:16px;"></span>
+  </div>
+</div>
+
+<div class="table-wrap">
+  <div class="table-panel">
+    <table id="stockTable">
+      <thead>
+        <tr>
+          <th rowspan="2">Kode</th>
+          <th rowspan="2">Tipe Kendaraan</th>
+          <th rowspan="2">Transmisi</th>
+          <th rowspan="2">Tahun</th>
+          <th rowspan="2">Warna</th>
+          <th rowspan="2">Lokasi</th>
+          <th rowspan="2" class="num">TDP</th>
+          <th colspan="3" class="group">Tenor Cicilan</th>
+        </tr>
+        <tr class="tenor-row">
+          <th class="num">36x</th>
+          <th class="num">48x</th>
+          <th class="num">60x</th>
+        </tr>
+      </thead>
+      <tbody>
+<tr data-search="amks-086 rush trd sportivo 1.5 matic 2019 putih karawang">
+<td class="kode">AMKS-086</td><td class="type-cell">RUSH TRD SPORTIVO 1.5</td><td><span class="trans-badge trans-matic">MATIC</span></td><td>2019</td><td>PUTIH</td><td>KARAWANG</td><td class="num tdp">41.600.000</td><td class="num">6.625.100</td><td class="num">5.510.200</td><td class="num">4.866.200</td>
+</tr>
+<tr data-search="amks-142 fortuner 2.5 g vnt trd diesel matic 2014 putih karawang">
+<td class="kode">AMKS-142</td><td class="type-cell">FORTUNER 2.5 G VNT TRD DIESEL</td><td><span class="trans-badge trans-matic">MATIC</span></td><td>2014</td><td>PUTIH</td><td>KARAWANG</td><td class="num tdp">83.975.000</td><td class="num">7.374.800</td><td class="num">6.144.700</td><td class="num dash">—</td>
+</tr>
+<tr data-search="amks-162 grand livina sv matic 2015 grey metalic jakarta">
+<td class="kode">AMKS-162</td><td class="type-cell">GRAND LIVINA SV</td><td><span class="trans-badge trans-matic">MATIC</span></td><td>2015</td><td>GREY METALIC</td><td>JAKARTA</td><td class="num tdp">28.900.000</td><td class="num">3.130.600</td><td class="num">2.608.500</td><td class="num dash">—</td>
+</tr>
+<tr data-search="amks-178 sienta 1.5 q matic 2021 hitam metalik karawang">
+<td class="kode">AMKS-178</td><td class="type-cell">SIENTA 1.5 Q</td><td><span class="trans-badge trans-matic">MATIC</span></td><td>2021</td><td>HITAM METALIK</td><td>KARAWANG</td><td class="num tdp">88.500.000</td><td class="num">5.172.500</td><td class="num">4.302.100</td><td class="num">3.799.300</td>
+</tr>
+<tr class="promo" data-search="amks-179 stargazer 1.5 prime matic 2023 merah metalik karawang">
+<td class="kode">AMKS-179<span class="promo-tag">PROMO</span></td><td class="type-cell">STARGAZER 1.5 PRIME</td><td><span class="trans-badge trans-matic">MATIC</span></td><td>2023</td><td>MERAH METALIK</td><td>KARAWANG</td><td class="num tdp">40.300.000</td><td class="num">6.282.600</td><td class="num">5.225.400</td><td class="num">4.614.400</td>
+</tr>
+<tr data-search="amks-183 veloz 1.5 q matic 2022 hitam bekasi">
+<td class="kode">AMKS-183</td><td class="type-cell">VELOZ 1.5 Q</td><td><span class="trans-badge trans-matic">MATIC</span></td><td>2022</td><td>HITAM</td><td>BEKASI</td><td class="num tdp">35.800.000</td><td class="num">7.935.900</td><td class="num">6.600.500</td><td class="num">5.829.000</td>
+</tr>
+<tr data-search="amks-187 brio 1.2 e matic 2022 kuning pekat jakarta">
+<td class="kode">AMKS-187</td><td class="type-cell">BRIO 1.2 E</td><td><span class="trans-badge trans-matic">MATIC</span></td><td>2022</td><td>KUNING PEKAT</td><td>JAKARTA</td><td class="num tdp">31.700.000</td><td class="num">5.243.400</td><td class="num">4.361.000</td><td class="num">3.851.300</td>
+</tr>
+<tr data-search="amks-190 ertiga gl matic 2022 grey metalic jakarta">
+<td class="kode">AMKS-190</td><td class="type-cell">ERTIGA GL</td><td><span class="trans-badge trans-matic">MATIC</span></td><td>2022</td><td>GREY METALIC</td><td>JAKARTA</td><td class="num tdp">36.100.000</td><td class="num">5.562.700</td><td class="num">4.626.200</td><td class="num">4.085.500</td>
+</tr>
+<tr data-search="amks-196 xenia 1.3 r manual 2012 hitam metalik karawang">
+<td class="kode">AMKS-196</td><td class="type-cell">XENIA 1.3 R</td><td><span class="trans-badge trans-manual">MANUAL</span></td><td>2012</td><td>HITAM METALIK</td><td>KARAWANG</td><td class="num tdp">37.700.000</td><td class="num">2.823.200</td><td class="num">2.343.900</td><td class="num dash">—</td>
+</tr>
+<tr data-search="amks-201 serena hws matic 2016 black matic jakarta">
+<td class="kode">AMKS-201</td><td class="type-cell">SERENA HWS</td><td><span class="trans-badge trans-matic">MATIC</span></td><td>2016</td><td>BLACK MATIC</td><td>JAKARTA</td><td class="num tdp">46.900.000</td><td class="num">4.566.300</td><td class="num">3.797.900</td><td class="num">3.354.000</td>
+</tr>
+<tr data-search="amks-217 serena hws autech panoramic 2.0 matic 2016 black metalic jakarta">
+<td class="kode">AMKS-217</td><td class="type-cell">SERENA HWS AUTECH PANORAMIC 2.0</td><td><span class="trans-badge trans-matic">MATIC</span></td><td>2016</td><td>BLACK METALIC</td><td>JAKARTA</td><td class="num tdp">55.800.000</td><td class="num">4.786.700</td><td class="num">3.981.300</td><td class="num">3.515.900</td>
+</tr>
+<tr data-search="amks-218 brio rs matic 2016 merah karawang">
+<td class="kode">AMKS-218</td><td class="type-cell">BRIO RS</td><td><span class="trans-badge trans-matic">MATIC</span></td><td>2016</td><td>MERAH</td><td>KARAWANG</td><td class="num tdp">20.600.000</td><td class="num">4.322.700</td><td class="num">3.594.900</td><td class="num">3.174.700</td>
+</tr>
+<tr data-search="amks-221 brio 1.2 e matic 2023 putih karawang">
+<td class="kode">AMKS-221</td><td class="type-cell">BRIO 1.2 E</td><td><span class="trans-badge trans-matic">MATIC</span></td><td>2023</td><td>PUTIH</td><td>KARAWANG</td><td class="num tdp">16.400.000</td><td class="num">5.648.800</td><td class="num">4.698.300</td><td class="num">4.149.100</td>
+</tr>
+<tr data-search="amks-222 calya 1.2 g matic 2021 silver metalic cikarang">
+<td class="kode">AMKS-222</td><td class="type-cell">CALYA 1.2 G</td><td><span class="trans-badge trans-matic">MATIC</span></td><td>2021</td><td>SILVER METALIC</td><td>CIKARANG</td><td class="num tdp">16.100.000</td><td class="num">4.499.400</td><td class="num">3.742.300</td><td class="num">3.304.800</td>
+</tr>
+<tr data-search="amks-228 calya 1.2 g matic 2017 putih karawang">
+<td class="kode">AMKS-228</td><td class="type-cell">CALYA 1.2 G</td><td><span class="trans-badge trans-matic">MATIC</span></td><td>2017</td><td>PUTIH</td><td>KARAWANG</td><td class="num tdp">20.400.000</td><td class="num">3.720.000</td><td class="num">3.094.000</td><td class="num">2.732.400</td>
+</tr>
+<tr data-search="amks-229 brio 1.2 e matic 2020 putih karawang">
+<td class="kode">AMKS-229</td><td class="type-cell">BRIO 1.2 E</td><td><span class="trans-badge trans-matic">MATIC</span></td><td>2020</td><td>PUTIH</td><td>KARAWANG</td><td class="num tdp">29.800.000</td><td class="num">4.924.500</td><td class="num">4.095.800</td><td class="num">3.617.100</td>
+</tr>
+<tr data-search="amks-235 yaris trd sportivo matic 2016 white metalic karawang">
+<td class="kode">AMKS-235</td><td class="type-cell">YARIS TRD SPORTIVO</td><td><span class="trans-badge trans-matic">MATIC</span></td><td>2016</td><td>WHITE METALIC</td><td>KARAWANG</td><td class="num tdp">36.000.000</td><td class="num">5.172.500</td><td class="num">4.302.100</td><td class="num">3.799.300</td>
+</tr>
+<tr class="promo" data-search="amks-236 sx4 s cross matic 2018 grey metalic jakarta">
+<td class="kode">AMKS-236<span class="promo-tag">PROMO</span></td><td class="type-cell">SX4 S CROSS</td><td><span class="trans-badge trans-matic">MATIC</span></td><td>2018</td><td>GREY METALIC</td><td>JAKARTA</td><td class="num tdp">64.700.000</td><td class="num">4.534.800</td><td class="num">3.771.700</td><td class="num">3.330.900</td>
+</tr>
+<tr data-search="amks-237 mirage exceed matic 2014 red metalic jakarta">
+<td class="kode">AMKS-237</td><td class="type-cell">MIRAGE EXCEED</td><td><span class="trans-badge trans-matic">MATIC</span></td><td>2014</td><td>RED METALIC</td><td>JAKARTA</td><td class="num tdp">46.600.000</td><td class="num">2.260.100</td><td class="num">1.876.500</td><td class="num dash">—</td>
+</tr>
+<tr data-search="amks-238 ayla 1.0 x manual 2017 merah karawang">
+<td class="kode">AMKS-238</td><td class="type-cell">AYLA 1.0 X</td><td><span class="trans-badge trans-manual">MANUAL</span></td><td>2017</td><td>MERAH</td><td>KARAWANG</td><td class="num tdp">21.850.000</td><td class="num">2.831.200</td><td class="num">2.346.600</td><td class="num">2.065.600</td>
+</tr>
+<tr data-search="amks-240 ayla 1.0 d manual 2017 hitam karawang">
+<td class="kode">AMKS-240</td><td class="type-cell">AYLA 1.0 D</td><td><span class="trans-badge trans-manual">MANUAL</span></td><td>2017</td><td>HITAM</td><td>KARAWANG</td><td class="num tdp">35.150.000</td><td class="num">2.237.200</td><td class="num">1.854.100</td><td class="num">1.632.100</td>
+</tr>
+<tr data-search="amks-241 avanza 1.3 e manual 2018 putih karawang">
+<td class="kode">AMKS-241</td><td class="type-cell">AVANZA 1.3 E</td><td><span class="trans-badge trans-manual">MANUAL</span></td><td>2018</td><td>PUTIH</td><td>KARAWANG</td><td class="num tdp">24.100.000</td><td class="num">4.676.200</td><td class="num">3.889.600</td><td class="num">3.434.900</td>
+</tr>
+<tr data-search="amks-242 ertiga 1.4 gx matic 2015 putih metalik karawang">
+<td class="kode">AMKS-242</td><td class="type-cell">ERTIGA 1.4 GX</td><td><span class="trans-badge trans-matic">MATIC</span></td><td>2015</td><td>PUTIH METALIK</td><td>KARAWANG</td><td class="num tdp">38.000.000</td><td class="num">3.840.000</td><td class="num">3.199.500</td><td class="num dash">—</td>
+</tr>
+<tr data-search="amks-243 grand new avanza 1.3 e manual 2016 merah metalik karawang">
+<td class="kode">AMKS-243</td><td class="type-cell">GRAND NEW AVANZA 1.3 E</td><td><span class="trans-badge trans-manual">MANUAL</span></td><td>2016</td><td>MERAH METALIK</td><td>KARAWANG</td><td class="num tdp">33.200.000</td><td class="num">4.003.400</td><td class="num">3.329.700</td><td class="num">2.940.500</td>
+</tr>
+<tr data-search="amks-244 grand new avanza 1.3 g manual 2017 merah metalik karawang">
+<td class="kode">AMKS-244</td><td class="type-cell">GRAND NEW AVANZA 1.3 G</td><td><span class="trans-badge trans-manual">MANUAL</span></td><td>2017</td><td>MERAH METALIK</td><td>KARAWANG</td><td class="num tdp">27.300.000</td><td class="num">4.747.400</td><td class="num">3.948.500</td><td class="num">3.487.000</td>
+</tr>
+<tr data-search="amks-247 yaris 1.5 g matic 2016 hitam metalik karawang">
+<td class="kode">AMKS-247</td><td class="type-cell">YARIS 1.5 G</td><td><span class="trans-badge trans-matic">MATIC</span></td><td>2016</td><td>HITAM METALIK</td><td>KARAWANG</td><td class="num tdp">28.000.000</td><td class="num">4.995.400</td><td class="num">4.154.800</td><td class="num">3.669.100</td>
+</tr>
+<tr data-search="amks-248 crv 2.4 matic 2012 crystal black pearl jakarta">
+<td class="kode">AMKS-248</td><td class="type-cell">CRV 2.4</td><td><span class="trans-badge trans-matic">MATIC</span></td><td>2012</td><td>CRYSTAL BLACK PEARL</td><td>JAKARTA</td><td class="num tdp">44.800.000</td><td class="num">3.907.300</td><td class="num">3.255.600</td><td class="num dash">—</td>
+</tr>
+<tr data-search="amks-249 terios 1.5 r matic 2022 white metalic jakarta">
+<td class="kode">AMKS-249</td><td class="type-cell">TERIOS 1.5 R</td><td><span class="trans-badge trans-matic">MATIC</span></td><td>2022</td><td>WHITE METALIC</td><td>JAKARTA</td><td class="num tdp">38.900.000</td><td class="num">6.908.500</td><td class="num">5.746.000</td><td class="num">5.074.300</td>
+</tr>
+<tr data-search="amks-250 rush s trd sportivo matic 2019 silver metalic jakarta">
+<td class="kode">AMKS-250</td><td class="type-cell">RUSH S TRD SPORTIVO</td><td><span class="trans-badge trans-matic">MATIC</span></td><td>2019</td><td>SILVER METALIC</td><td>JAKARTA</td><td class="num tdp">35.100.000</td><td class="num">6.625.100</td><td class="num">5.510.200</td><td class="num">4.866.200</td>
+</tr>
+<tr data-search="amks-251 brio 1.2 e matic 2024 grey metalic jakarta">
+<td class="kode">AMKS-251</td><td class="type-cell">BRIO 1.2 E</td><td><span class="trans-badge trans-matic">MATIC</span></td><td>2024</td><td>GREY METALIC</td><td>JAKARTA</td><td class="num tdp">25.800.000</td><td class="num">5.810.200</td><td class="num">4.832.500</td><td class="num">4.267.600</td>
+</tr>
+<tr data-search="amks-252 accord 2.4 vti-l matic 2016 black metalic jakarta">
+<td class="kode">AMKS-252</td><td class="type-cell">ACCORD 2.4 VTI-L</td><td><span class="trans-badge trans-matic">MATIC</span></td><td>2016</td><td>BLACK METALIC</td><td>JAKARTA</td><td class="num tdp">81.800.000</td><td class="num">5.731.500</td><td class="num">4.767.000</td><td class="num">4.209.800</td>
+</tr>
+<tr data-search="amks-253 ertiga 1.5 s trd sportivo matic 2021 black metalic jakarta">
+<td class="kode">AMKS-253</td><td class="type-cell">ERTIGA 1.5 S TRD SPORTIVO</td><td><span class="trans-badge trans-matic">MATIC</span></td><td>2021</td><td>BLACK METALIC</td><td>JAKARTA</td><td class="num tdp">23.100.000</td><td class="num">7.333.600</td><td class="num">6.099.500</td><td class="num">5.386.600</td>
+</tr>
+<tr data-search="amks-254 yaris 1.5 e matic 2016 merah metalik karawang">
+<td class="kode">AMKS-254</td><td class="type-cell">YARIS 1.5 E</td><td><span class="trans-badge trans-matic">MATIC</span></td><td>2016</td><td>MERAH METALIK</td><td>KARAWANG</td><td class="num tdp">34.200.000</td><td class="num">4.357.700</td><td class="num">3.624.400</td><td class="num">3.200.700</td>
+</tr>
+<tr data-search="amks-256 city hatchback 1.5 rs matic 2021 putih mutiara karawang">
+<td class="kode">AMKS-256</td><td class="type-cell">CITY HATCHBACK 1.5 RS</td><td><span class="trans-badge trans-matic">MATIC</span></td><td>2021</td><td>PUTIH MUTIARA</td><td>KARAWANG</td><td class="num tdp">21.400.000</td><td class="num">7.420.700</td><td class="num">6.171.600</td><td class="num">5.450.200</td>
+</tr>
+<tr data-search="amks-257 agya 1.0 trd manual 2015 silver karawang">
+<td class="kode">AMKS-257</td><td class="type-cell">AGYA 1.0 TRD</td><td><span class="trans-badge trans-manual">MANUAL</span></td><td>2015</td><td>SILVER</td><td>KARAWANG</td><td class="num tdp">26.750.000</td><td class="num">2.659.000</td><td class="num">2.207.600</td><td class="num dash">—</td>
+</tr>
+<tr data-search="amks-259 agya 1.5 v manual 2017 putih karawang">
+<td class="kode">AMKS-259</td><td class="type-cell">AGYA 1.5 V</td><td><span class="trans-badge trans-manual">MANUAL</span></td><td>2017</td><td>PUTIH</td><td>KARAWANG</td><td class="num tdp">74.900.000</td><td class="num">3.542.800</td><td class="num">2.946.700</td><td class="num">2.602.200</td>
+</tr>
+<tr data-search="amks-262 agya 1.2 g manual 2024 abu-abu metalik karawang">
+<td class="kode">AMKS-262</td><td class="type-cell">AGYA 1.2 G</td><td><span class="trans-badge trans-manual">MANUAL</span></td><td>2024</td><td>ABU-ABU METALIK</td><td>KARAWANG</td><td class="num tdp">18.300.000</td><td class="num">5.101.700</td><td class="num">4.243.200</td><td class="num">3.747.200</td>
+</tr>
+<tr data-search="amks-263 ertiga gl manual 2016 hitam metalik karawang">
+<td class="kode">AMKS-263</td><td class="type-cell">ERTIGA GL</td><td><span class="trans-badge trans-manual">MANUAL</span></td><td>2016</td><td>HITAM METALIK</td><td>KARAWANG</td><td class="num tdp">28.700.000</td><td class="num">4.180.500</td><td class="num">3.477.100</td><td class="num">3.070.600</td>
+</tr>
+<tr data-search="amks-264 hrv 1.5 e matic 2018 putih orchid mutiara karawang">
+<td class="kode">AMKS-264</td><td class="type-cell">HRV 1.5 E</td><td><span class="trans-badge trans-matic">MATIC</span></td><td>2018</td><td>PUTIH ORCHID MUTIARA</td><td>KARAWANG</td><td class="num tdp">32.600.000</td><td class="num">6.979.300</td><td class="num">5.804.900</td><td class="num">5.126.400</td>
+</tr>
+<tr data-search="amks-266 avanza 1.3 e manual 2017 silver metalic karawang">
+<td class="kode">AMKS-266</td><td class="type-cell">AVANZA 1.3 E</td><td><span class="trans-badge trans-manual">MANUAL</span></td><td>2017</td><td>SILVER METALIC</td><td>KARAWANG</td><td class="num tdp">25.100.000</td><td class="num">4.322.700</td><td class="num">3.594.900</td><td class="num">3.174.700</td>
+</tr>
+<tr data-search="amks-267 agya 1.2 trd manual 2019 merah karawang">
+<td class="kode">AMKS-267</td><td class="type-cell">AGYA 1.2 TRD</td><td><span class="trans-badge trans-manual">MANUAL</span></td><td>2019</td><td>MERAH</td><td>KARAWANG</td><td class="num tdp">14.200.000</td><td class="num">4.357.700</td><td class="num">3.624.400</td><td class="num">3.200.700</td>
+</tr>
+<tr data-search="amks-268 serena hws c27 matic 2019 silver metalic karawang">
+<td class="kode">AMKS-268</td><td class="type-cell">SERENA HWS C27</td><td><span class="trans-badge trans-matic">MATIC</span></td><td>2019</td><td>SILVER METALIC</td><td>KARAWANG</td><td class="num tdp">43.600.000</td><td class="num">6.802.200</td><td class="num">5.657.600</td><td class="num">4.996.300</td>
+</tr>
+<tr data-search="amks-269 sigra m manual 2017 silver metalic bogor">
+<td class="kode">AMKS-269</td><td class="type-cell">SIGRA M</td><td><span class="trans-badge trans-manual">MANUAL</span></td><td>2017</td><td>SILVER METALIC</td><td>BOGOR</td><td class="num tdp">19.650.000</td><td class="num">2.976.000</td><td class="num">2.475.200</td><td class="num">2.185.900</td>
+</tr>
+<tr data-search="amks-275 kia rio 1.4 matic 2014 putih karawang">
+<td class="kode">AMKS-275</td><td class="type-cell">KIA RIO 1.4</td><td><span class="trans-badge trans-matic">MATIC</span></td><td>2014</td><td>PUTIH</td><td>KARAWANG</td><td class="num tdp">45.700.000</td><td class="num">2.314.900</td><td class="num">1.921.900</td><td class="num dash">—</td>
+</tr>
+<tr data-search="amks-276 raize 1.0 g matic 2021 kuning karawang">
+<td class="kode">AMKS-276</td><td class="type-cell">RAIZE 1.0 G</td><td><span class="trans-badge trans-matic">MATIC</span></td><td>2021</td><td>KUNING</td><td>KARAWANG</td><td class="num tdp">36.000.000</td><td class="num">6.058.200</td><td class="num">5.038.900</td><td class="num">4.449.800</td>
+</tr>
+<tr data-search="amks-277 brv 1.5 e matic 2016 hitam metalik karawang">
+<td class="kode">AMKS-277</td><td class="type-cell">BRV 1.5 E</td><td><span class="trans-badge trans-matic">MATIC</span></td><td>2016</td><td>HITAM METALIK</td><td>KARAWANG</td><td class="num tdp">33.800.000</td><td class="num">4.570.200</td><td class="num">3.801.200</td><td class="num">3.356.900</td>
+</tr>
+<tr data-search="amks-278 ertiga gl matic 2022 hitam metalik karawang">
+<td class="kode">AMKS-278</td><td class="type-cell">ERTIGA GL</td><td><span class="trans-badge trans-matic">MATIC</span></td><td>2022</td><td>HITAM METALIK</td><td>KARAWANG</td><td class="num tdp">17.900.000</td><td class="num">6.180.200</td><td class="num">5.140.300</td><td class="num">4.539.400</td>
+</tr>
+<tr data-search="amks-279 ayla 1.2 r matic 2022 merah solid karawang">
+<td class="kode">AMKS-279</td><td class="type-cell">AYLA 1.2 R</td><td><span class="trans-badge trans-matic">MATIC</span></td><td>2022</td><td>MERAH SOLID</td><td>KARAWANG</td><td class="num tdp">16.300.000</td><td class="num">4.393.100</td><td class="num">3.653.900</td><td class="num">3.226.800</td>
+</tr>
+<tr data-search="amks-280 ayla 1.0 x mt 2018 manual 2018 putih karawang">
+<td class="kode">AMKS-280</td><td class="type-cell">AYLA 1.0 X MT 2018</td><td><span class="trans-badge trans-manual">MANUAL</span></td><td>2018</td><td>PUTIH</td><td>KARAWANG</td><td class="num tdp">20.450.000</td><td class="num">3.082.300</td><td class="num">2.563.600</td><td class="num">2.264.000</td>
+</tr>
+<tr data-search="amks-281 ertiga gx matic 2019 grey metalic karawang">
+<td class="kode">AMKS-281</td><td class="type-cell">ERTIGA GX</td><td><span class="trans-badge trans-matic">MATIC</span></td><td>2019</td><td>GREY METALIC</td><td>KARAWANG</td><td class="num tdp">37.800.000</td><td class="num">5.455.900</td><td class="num">4.537.800</td><td class="num">4.007.400</td>
+</tr>
+<tr data-search="amks-282 sienta 1.5 q matic 2017 black metalic karawang">
+<td class="kode">AMKS-282</td><td class="type-cell">SIENTA 1.5 Q</td><td><span class="trans-badge trans-matic">MATIC</span></td><td>2017</td><td>BLACK METALIC</td><td>KARAWANG</td><td class="num tdp">70.300.000</td><td class="num">3.861.700</td><td class="num">3.211.900</td><td class="num">2.836.400</td>
+</tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="footnote">
+  <strong>Catatan:</strong> Seluruh transaksi menggunakan akad murabahah (jual-beli) sesuai prinsip syariah — tanpa riba, tanpa denda keterlambatan, tanpa penalti pelunasan dipercepat, dan tanpa asuransi konvensional. Harga TDP dan angsuran dapat berubah sewaktu-waktu mengikuti ketersediaan unit; hubungi WhatsApp 0877-4167-2766 untuk konfirmasi stok dan simulasi terbaru sebelum transaksi.
+</div>
+
+<script>
+function filterTable(){
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  const rows = document.querySelectorAll('#stockTable tbody tr');
+  let visible = 0;
+  rows.forEach(r=>{
+    const match = r.dataset.search.includes(q);
+    r.classList.toggle('hidden', !match);
+    if(match) visible++;
+  });
+  document.getElementById('rowCount').textContent = visible + ' unit ditampilkan';
+}
+document.addEventListener('DOMContentLoaded', filterTable);
+</script>
+
+</body>
+</html>
