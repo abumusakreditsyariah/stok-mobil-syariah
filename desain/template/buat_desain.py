@@ -7,7 +7,9 @@ Contoh pakai:
       --unit "Toyota Rush TRD Sportivo 1.5 AT 2019" \
       --lokasi "Karawang"
 
-Hasil: desain/unit-baru/<nama-unit>/ berisi 01-*.png, 17-*.png, 19-*.png (2x resolusi) + HTML sumbernya.
+Hasil: desain/unit-baru/<nama-unit>/ berisi PNG (2x resolusi) + HTML sumbernya.
+Default: model 17 (sunburst pesta) + model 20-37 (profesional, elegan, sederhana, dll, tanpa unsur pesta).
+Pilih model tertentu: --model 17,21,35   |  semuanya: --model semua
 
 Catatan foto:
 - Pakai foto bersih (tanpa kotak teks/caption bawaan). Foto dipotong otomatis ("cover") ke tiap bingkai.
@@ -41,6 +43,8 @@ BASE_CSS = """
 @font-face{font-family:'Poppins';font-weight:600;src:url('../../assets/fonts/poppins-latin-600-normal.woff2') format('woff2');}
 @font-face{font-family:'Poppins';font-weight:700;src:url('../../assets/fonts/poppins-latin-700-normal.woff2') format('woff2');}
 @font-face{font-family:'Poppins';font-weight:800;src:url('../../assets/fonts/poppins-latin-800-normal.woff2') format('woff2');}
+@font-face{font-family:'Playfair';font-weight:700;font-style:normal;src:url('../../assets/fonts/playfair-display-latin-700-normal.woff2') format('woff2');}
+@font-face{font-family:'Playfair';font-weight:700;font-style:italic;src:url('../../assets/fonts/playfair-display-latin-700-italic.woff2') format('woff2');}
 *{box-sizing:border-box;margin:0;padding:0;}
 html,body{background:#ddd;}
 .canvas{position:relative;overflow:hidden;font-family:'Poppins',Arial,sans-serif;color:#111;}
@@ -50,6 +54,8 @@ html,body{background:#ddd;}
 """
 
 LOGO_H = '<img src="../../assets/logo-horizontal.png" alt="Abu Musa Kredit Syariah" style="display:block;height:{h}px;width:auto;">'
+
+LOGO_V = '<img src="../../assets/logo-vertikal.png" alt="Abu Musa Kredit Syariah" style="display:block;height:{h}px;width:auto;">'
 
 def icon(n):
     return f'<svg class="i" viewBox="0 0 24 24" fill="currentColor">{ICON[n]}</svg>'
@@ -187,7 +193,28 @@ def d19(CAR, LOC, fx, fy):
   </div>
 </div>""")
 
-DESIGNS = [('01-blok-merah', d01, 1080, 1350), ('17-sunburst-pesta', d17, 1080, 1350), ('19-story-meriah', d19, 1080, 1920)]
+LAMA = {'01-blok-merah': (d01, 1080, 1350), '17-sunburst-pesta': (d17, 1080, 1350), '19-story-meriah': (d19, 1080, 1920)}
+
+def semua_model():
+    from model_baru import BARU
+    m = {}
+    m.update(LAMA)
+    m.update(BARU)
+    return dict(sorted(m.items()))
+
+def pilih_model(spec):
+    allm = semua_model()
+    if spec in ('default', 'baru'):
+        keys = [k for k in allm if k.startswith('17-') or int(k[:2]) >= 20]
+    elif spec == 'semua':
+        keys = list(allm)
+    else:
+        want = [x.strip() for x in spec.split(',') if x.strip()]
+        keys = [k for k in allm if k[:2] in want]
+        if not keys:
+            sys.exit(f'Model tidak dikenal: {spec}. Pilihan: ' + ', '.join(allm))
+    return [(k, *allm[k]) for k in keys]
+
 
 RENDER_JS = """
 const { chromium } = require('playwright');
@@ -214,6 +241,7 @@ def main():
     ap.add_argument('--lokasi', required=True, help='lokasi serah terima, mis. "Karawang"')
     ap.add_argument('--fokus-x', type=float, default=50, help='titik fokus horizontal foto, 0-100 (default 50)')
     ap.add_argument('--fokus-y', type=float, default=40, help='titik fokus vertikal foto, 0-100 (default 40)')
+    ap.add_argument('--model', default='default', help='default = model 17 + 20..37 | semua | daftar nomor, mis. 17,21,35')
     ap.add_argument('--keluar', help='folder hasil (default: desain/unit-baru/<nama-unit>)')
     a = ap.parse_args()
 
@@ -225,8 +253,11 @@ def main():
     shutil.copyfile(a.foto, os.path.join(out, 'foto.jpg'))
 
     car, loc = esc(a.unit), esc(a.lokasi)
-    for name, fn, w, h in DESIGNS:
-        open(os.path.join(out, name + '.html'), 'w').write(fn(car, loc, a.fokus_x, a.fokus_y))
+    chosen = pilih_model(a.model)
+    rel = os.path.relpath(os.path.join(DESAIN, 'assets'), out).replace(os.sep, '/')
+    for name, fn, w, h in chosen:
+        html = fn(car, loc, a.fokus_x, a.fokus_y).replace('../../assets/', rel + '/')
+        open(os.path.join(out, name + '.html'), 'w').write(html)
     js = os.path.join(out, '_render.js')
     open(js, 'w').write(RENDER_JS)
     try:
@@ -234,7 +265,7 @@ def main():
     finally:
         os.remove(js)
     print('Selesai ->', out)
-    for name, *_ in DESIGNS:
+    for name, *_ in chosen:
         print('  ', os.path.join(out, name + '.png'))
 
 if __name__ == '__main__':
