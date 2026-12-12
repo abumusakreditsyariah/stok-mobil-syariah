@@ -4,125 +4,93 @@
 <meta charset="UTF-8">
 <title>Serah Terima — Honda Freed S 1.5 AT 2014 | Abu Musa Kredit Syariah</title>
 <style>
+  @font-face{font-family:'Poppins';font-weight:500;src:url('assets/fonts/poppins-latin-500-normal.woff2') format('woff2');}
+  @font-face{font-family:'Poppins';font-weight:600;src:url('assets/fonts/poppins-latin-600-normal.woff2') format('woff2');}
+  @font-face{font-family:'Poppins';font-weight:700;src:url('assets/fonts/poppins-latin-700-normal.woff2') format('woff2');}
+  @font-face{font-family:'Poppins';font-weight:800;src:url('assets/fonts/poppins-latin-800-normal.woff2') format('woff2');}
+
   :root{
-    --ink:#0C0C0C;
-    --ink2:#161616;
-    --red:#E3141C;
+    --ink:#111111;
+    --red:#E31B23;
     --green:#8DC63F;
-    --gold:#D9C48A;
-    --paper:#FFFFFF;
   }
   *{box-sizing:border-box;margin:0;padding:0;}
-  html,body{background:#222;}
+  html,body{background:#ddd;}
   .canvas{
     width:1080px;height:1350px;position:relative;overflow:hidden;
-    background:var(--ink);
-    font-family:'Inter','Helvetica Neue',Arial,sans-serif;
-    color:#fff;
-    -webkit-font-smoothing:antialiased;
+    background:#fff;
+    font-family:'Poppins','Inter',Arial,sans-serif;
+    color:var(--ink);
   }
 
   /* ---------- Header ---------- */
   .header{
-    position:absolute;left:0;top:0;width:100%;height:120px;
-    background:var(--paper);
+    position:absolute;left:0;top:0;width:100%;height:112px;
     display:flex;align-items:center;justify-content:space-between;
-    padding:0 56px;
+    padding:0 52px;
   }
-  .header img{height:62px;width:auto;display:block;}
-  .tag{
-    font-size:15px;font-weight:600;letter-spacing:3.2px;text-transform:uppercase;
-    color:#3a3a3a;text-align:right;line-height:1.5;
+  .header img{height:64px;width:auto;display:block;}
+  .header .label{
+    font-weight:700;font-size:20px;letter-spacing:1px;text-transform:uppercase;
+    text-align:right;line-height:1.25;
   }
-  .tag b{color:var(--red);font-weight:700;}
-  .header::after{
-    content:"";position:absolute;left:0;bottom:0;width:100%;height:4px;
-    background:linear-gradient(90deg,var(--red) 0%,var(--red) 50%,var(--green) 50%,var(--green) 100%);
-  }
+  .header .label span{display:block;color:var(--red);}
 
-  /* ---------- Photo ---------- */
+  /* ---------- Foto + garis diagonal (mengikuti bentuk logo) ---------- */
+  .stack{position:absolute;left:0;top:112px;width:100%;height:760px;}
+  .layer{position:absolute;left:0;top:0;width:100%;height:752px;}
+  .green{background:var(--green);transform:translateY(24px);
+         clip-path:polygon(0 0,100% 0,100% 92%,0 100%);}
+  .red{background:var(--red);transform:translateY(12px);
+       clip-path:polygon(0 0,100% 0,100% 92%,0 100%);}
   .photo{
-    position:absolute;left:0;top:120px;width:100%;height:930px;
     background:url('assets/foto-asli.jpg') no-repeat;
-    background-size:1080px auto;          /* 960x1280 -> 1080x1440 */
-    background-position:0 -182px;         /* buang caption bawaan di tepi atas */
-    filter:contrast(1.04) saturate(1.05);
+    background-size:1080px auto;
+    background-position:0 -238px;
+    clip-path:polygon(0 0,100% 0,100% 92%,0 100%);
   }
-  .photo::before{ /* vignette halus */
-    content:"";position:absolute;inset:0;
-    background:
-      linear-gradient(180deg,rgba(0,0,0,.18) 0%,rgba(0,0,0,0) 22%),
-      linear-gradient(0deg,rgba(12,12,12,1) 0%,rgba(12,12,12,.94) 22%,rgba(12,12,12,.7) 38%,rgba(12,12,12,0) 62%);
-  }
-  .caption{
-    position:absolute;left:56px;right:56px;bottom:40px;
-  }
-  .kicker{
-    display:inline-flex;align-items:center;gap:12px;
-    font-size:16px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:var(--gold);
-  }
-  .kicker::before{content:"";width:44px;height:2px;background:var(--gold);}
-  h1{
-    margin-top:0;
-    font-family:'Inter Display','Inter',sans-serif;
-    font-weight:800;font-size:62px;line-height:1.04;letter-spacing:-1.2px;
-  }
-  h1 em{font-style:normal;color:var(--green);}
-  .meta{
-    margin-top:26px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;
-  }
-  .chip{
-    display:inline-flex;align-items:center;gap:10px;
-    padding:12px 22px;border-radius:999px;
-    font-size:23px;font-weight:600;letter-spacing:.2px;
-  }
-  .chip.car{background:rgba(255,255,255,.96);color:var(--ink);}
-  .chip.car svg{stroke:var(--red);}
-  .chip.loc{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.35);color:#fff;}
-  .chip svg{width:24px;height:24px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
-  .chip.loc svg{stroke:var(--green);}
 
-  /* ---------- Footer / CTA ---------- */
-  .footer{
-    position:absolute;left:0;top:1050px;width:100%;height:300px;
-    background:linear-gradient(180deg,var(--ink) 0%,var(--ink2) 100%);
-    padding:40px 56px 0;
+  /* ---------- Teks utama ---------- */
+  .title{
+    position:absolute;left:52px;right:52px;top:914px;
+    font-weight:800;font-size:54px;line-height:1.12;letter-spacing:-0.5px;
+    text-transform:uppercase;
   }
-  .footer::before{
-    content:"";position:absolute;left:56px;right:56px;top:0;height:1px;
-    background:linear-gradient(90deg,rgba(217,196,138,0),rgba(217,196,138,.7) 50%,rgba(217,196,138,0));
+  .title span{color:var(--red);}
+  .info{
+    position:absolute;left:52px;right:52px;top:1048px;
+    display:flex;align-items:center;gap:22px;
   }
-  .cta-row{display:flex;align-items:center;justify-content:space-between;gap:24px;}
-  .cta-text .l1{font-size:32px;font-weight:800;letter-spacing:-.4px;line-height:1.15;}
-  .cta-text .l1 span{color:var(--green);}
-  .cta-text .l2{margin-top:6px;font-size:18px;color:#B9B9B9;font-weight:500;}
-  .wa{
-    flex:none;display:flex;align-items:center;gap:14px;
+  .car{
+    background:var(--ink);color:#fff;
+    font-weight:600;font-size:25px;
+    padding:9px 22px 8px;
+  }
+  .loc{display:flex;align-items:center;gap:9px;font-weight:500;font-size:24px;color:#333;}
+  .loc svg{width:26px;height:26px;fill:var(--red);}
+
+  /* ---------- Kontak ---------- */
+  .contact{
+    position:absolute;left:0;top:1112px;width:100%;height:150px;
+    background:var(--ink);color:#fff;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:0 52px;
+  }
+  .contact .hub{font-weight:600;font-size:22px;line-height:1.3;color:#cfcfcf;}
+  .contact .hub b{display:block;color:#fff;font-size:26px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;}
+  .wa{display:flex;align-items:center;gap:18px;}
+  .wa svg{width:56px;height:56px;fill:var(--green);flex:none;}
+  .wa .num{font-weight:800;font-size:54px;letter-spacing:-.5px;line-height:1;}
+
+  .social{
+    position:absolute;left:0;top:1262px;width:100%;height:88px;
     background:var(--green);color:var(--ink);
-    padding:16px 28px;border-radius:14px;
-    box-shadow:0 8px 24px rgba(141,198,63,.28);
+    display:flex;align-items:center;justify-content:space-between;
+    padding:0 52px;
+    font-weight:700;font-size:23px;
   }
-  .wa svg{width:34px;height:34px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
-  .wa .t small{display:block;font-size:13px;font-weight:700;letter-spacing:2.4px;text-transform:uppercase;opacity:.75;}
-  .wa .t strong{display:block;font-size:31px;font-weight:800;letter-spacing:.3px;line-height:1.1;}
-
-  .links{
-    margin-top:38px;padding-top:30px;
-    border-top:1px solid rgba(255,255,255,.12);
-    display:flex;justify-content:space-between;align-items:center;gap:12px;
-  }
-  .lk{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:600;color:#EDEDED;white-space:nowrap;}
-  .lk i{
-    width:40px;height:40px;border-radius:50%;flex:none;
-    display:flex;align-items:center;justify-content:center;
-    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);
-  }
-  .lk svg{width:20px;height:20px;fill:none;stroke:var(--green);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
-  .lk.web{color:#fff;}
-  .base{
-    position:absolute;left:0;bottom:0;width:100%;height:6px;
-    background:linear-gradient(90deg,var(--red) 0%,var(--red) 50%,var(--green) 50%,var(--green) 100%);
-  }
+  .social div{display:flex;align-items:center;gap:11px;white-space:nowrap;}
+  .social svg{width:30px;height:30px;fill:var(--ink);flex:none;}
 </style>
 </head>
 <body>
@@ -130,52 +98,46 @@
 
   <div class="header">
     <img src="assets/logo-horizontal.png" alt="Abu Musa Kredit Syariah">
-    <div class="tag">Serah Terima Unit<br><b>Akad Syariah · Tanpa Riba</b></div>
+    <div class="label">Serah Terima Unit<span>Akad Syariah</span></div>
   </div>
 
-  <div class="photo">
-    <div class="caption">
-      <h1>Alhamdulillah,<br><em>akad kredit syariah</em></h1>
-      <div class="meta">
-        <span class="chip car">
-          <svg viewBox="0 0 24 24"><path d="M5 16l1.4-5.2A2 2 0 0 1 8.3 9.3h7.4a2 2 0 0 1 1.9 1.5L19 16"/><rect x="3" y="16" width="18" height="3.5" rx="1.2"/><circle cx="7.5" cy="17.7" r=".6"/><circle cx="16.5" cy="17.7" r=".6"/></svg>
-          Honda Freed S 1.5 AT 2014
-        </span>
-        <span class="chip loc">
-          <svg viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-          Bintaro, Jakarta Selatan
-        </span>
-      </div>
+  <div class="stack">
+    <div class="layer green"></div>
+    <div class="layer red"></div>
+    <div class="layer photo"></div>
+  </div>
+
+  <div class="title">Alhamdulillah,<br><span>akad kredit syariah</span></div>
+
+  <div class="info">
+    <div class="car">Honda Freed S 1.5 AT 2014</div>
+    <div class="loc">
+      <svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+      Bintaro, Jakarta Selatan
     </div>
   </div>
 
-  <div class="footer">
-    <div class="cta-row">
-      <div class="cta-text">
-        <div class="l1">Ingin punya mobil <span>tanpa riba?</span></div>
-        <div class="l2">Konsultasi &amp; simulasi kredit syariah — hubungi kami.</div>
-      </div>
-      <div class="wa">
-        <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-        <div class="t"><small>WhatsApp</small><strong>0877-4167-2766</strong></div>
-      </div>
+  <div class="contact">
+    <div class="hub"><b>Hubungi Kami</b>WhatsApp</div>
+    <div class="wa">
+      <svg viewBox="0 0 24 24"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.9L2 22l5.25-1.38A9.9 9.9 0 1 0 12.04 2zm0 1.8a8.1 8.1 0 1 1-4.2 15.04l-.3-.18-3.1.82.83-3.03-.2-.31A8.1 8.1 0 0 1 12.04 3.8zM8.6 7.3c-.2 0-.52.08-.8.38-.27.3-1.04 1.02-1.04 2.5s1.07 2.9 1.22 3.1c.15.2 2.1 3.2 5.1 4.5 2.5 1.06 3 .85 3.55.8.55-.05 1.76-.72 2-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.27-.47-2.4-1.5-.9-.8-1.5-1.78-1.67-2.08-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.2-.24-.57-.48-.5-.67-.5z"/></svg>
+      <div class="num">0877-4167-2766</div>
     </div>
+  </div>
 
-    <div class="links">
-      <div class="lk">
-        <i><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></i>
-        @abumusakreditsyariah
-      </div>
-      <div class="lk">
-        <i><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></i>
-        Abu Musa Kredit Syariah
-      </div>
-      <div class="lk web">
-        <i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></i>
-        abumusa.co.id
-      </div>
+  <div class="social">
+    <div>
+      <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8A3.6 3.6 0 0 0 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6A3.6 3.6 0 0 0 16.4 4H7.6zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.3-3.2a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg>
+      @abumusakreditsyariah
     </div>
-    <div class="base"></div>
+    <div>
+      <svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg>
+      Abu Musa Kredit Syariah
+    </div>
+    <div>
+      <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 9h-3a15.6 15.6 0 0 0-1.3-5.5A8 8 0 0 1 18.9 11zM12 4.1c.9 1.1 1.8 3.1 2 6.9H10c.2-3.8 1.1-5.8 2-6.9zM4.1 13h3a15.6 15.6 0 0 0 1.3 5.5A8 8 0 0 1 4.1 13zm3-2h-3a8 8 0 0 1 4.3-5.5A15.6 15.6 0 0 0 7.1 11zM12 19.9c-.9-1.1-1.8-3.1-2-6.9h4c-.2 3.8-1.1 5.8-2 6.9zm2.6-1.4a15.6 15.6 0 0 0 1.3-5.5h3a8 8 0 0 1-4.3 5.5z"/></svg>
+      abumusa.co.id
+    </div>
   </div>
 
 </div>
