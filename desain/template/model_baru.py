@@ -12,6 +12,11 @@ CREAM = '#F4EFE4'
 HEAD1, HEAD2 = 'Alhamdulillah,', 'akad kredit syariah'
 
 
+def cap(fy, n):
+    """Batasi fokus-Y agar foto tidak bergeser terlalu jauh (editor web mengirim token teks, jadi dilewati)."""
+    return fy if isinstance(fy, str) else min(fy, n)
+
+
 def lbl(label, value, vsize=24, lcolor='#8a8a8a', vcolor=INK, ls=3):
     return (f'<div><div style="font-weight:600;font-size:13px;letter-spacing:{ls}px;text-transform:uppercase;color:{lcolor};">{label}</div>'
             f'<div style="font-weight:700;font-size:{vsize}px;margin-top:4px;line-height:1.2;color:{vcolor};">{value}</div></div>')
@@ -63,7 +68,7 @@ def d21(CAR, LOC, fx, fy):
 <div class="abs" style="left:0;top:184px;width:1080px;text-align:center;font-weight:500;font-size:15px;letter-spacing:7px;text-transform:uppercase;color:{GOLD};">Serah Terima Unit</div>
 
 <div class="abs" style="left:150px;top:230px;width:780px;height:690px;border:1px solid {GOLD};border-radius:390px 390px 0 0;"></div>
-<div class="abs" style="left:166px;top:246px;width:748px;height:660px;border-radius:374px 374px 0 0;{photo(fx,min(fy,40))}"></div>
+<div class="abs" style="left:166px;top:246px;width:748px;height:660px;border-radius:374px 374px 0 0;{photo(fx,cap(fy,40))}"></div>
 
 <div class="abs" style="left:0;top:946px;width:1080px;text-align:center;font-family:'Playfair',Georgia,serif;font-weight:700;font-size:62px;line-height:1.1;color:#fff;">{HEAD1}<br><span style="font-style:italic;color:{GOLD2};">{HEAD2}</span></div>
 <div class="abs" style="left:0;top:1100px;width:1080px;text-align:center;font-weight:500;font-size:19px;letter-spacing:3.6px;text-transform:uppercase;color:#e9e4d8;white-space:nowrap;">{CAR} &nbsp;·&nbsp; {LOC}</div>
@@ -162,7 +167,7 @@ def d26(CAR, LOC, fx, fy):
 <div class="abs" style="left:0;top:0;width:1080px;height:1350px;background:#050505;"></div>
 <div class="abs row" style="left:50%;top:60px;transform:translateX(-50%);background:#fff;border-radius:8px;padding:10px 28px;">{LOGO_H.format(h=56)}</div>
 <div class="abs" style="left:0;top:176px;width:1080px;text-align:center;font-weight:500;font-size:15px;letter-spacing:8px;text-transform:uppercase;color:#8d8d8d;">Serah Terima Unit</div>
-<div class="abs" style="left:0;top:262px;width:1080px;height:600px;{photo(fx,min(fy,34))}"></div>
+<div class="abs" style="left:0;top:262px;width:1080px;height:600px;{photo(fx,cap(fy,34))}"></div>
 <div class="abs" style="left:0;top:262px;width:1080px;height:3px;background:{RED};"></div>
 <div class="abs" style="left:0;top:859px;width:1080px;height:3px;background:{RED};"></div>
 <div class="abs" style="left:0;top:910px;width:1080px;text-align:center;font-weight:600;font-size:44px;line-height:1.2;color:#fff;text-shadow:0 2px 0 #000;">{HEAD1} {HEAD2}</div>
@@ -189,7 +194,7 @@ def d27(CAR, LOC, fx, fy):
 <div class="abs" style="left:0;top:136px;width:1080px;height:894px;display:flex;flex-direction:column;">
   <div style="flex:none;padding:0 52px;font-weight:800;font-size:{size}px;line-height:1;letter-spacing:-2.5px;text-transform:uppercase;text-wrap:balance;">{CAR}</div>
   <div class="row" style="flex:none;padding:0 52px;margin:18px 0 28px;gap:8px;font-weight:600;font-size:28px;color:#444;"><span style="color:{RED};display:flex;">{icon('PIN')}</span>{LOC}</div>
-  <div style="flex:1;{photo(fx,min(fy,38))}"></div>
+  <div style="flex:1;{photo(fx,cap(fy,38))}"></div>
 </div>
 <div class="abs row" style="left:0;top:1030px;width:1080px;height:96px;background:{RED};padding:0 52px;color:#fff;font-weight:700;font-size:38px;letter-spacing:-.5px;">{HEAD1} {HEAD2}</div>
 <div class="abs" style="left:0;top:1126px;width:1080px;height:224px;background:{INK};color:#fff;padding:34px 52px 0;">
@@ -349,7 +354,7 @@ def d33(CAR, LOC, fx, fy):
 </div>
 <div class="abs" style="left:56px;top:118px;font-family:'Playfair',Georgia,serif;font-weight:700;font-size:260px;line-height:1;color:{RED};">&ldquo;</div>
 <div class="abs" style="left:70px;top:290px;width:940px;font-family:'Playfair',Georgia,serif;font-weight:700;font-size:78px;line-height:1.06;letter-spacing:-1px;">{HEAD1}<br><span style="font-style:italic;color:{RED};">{HEAD2}.</span></div>
-<div class="abs" style="left:70px;top:520px;width:940px;height:520px;border:5px solid {INK};padding:10px;"><div style="width:920px;height:490px;{photo(fx,min(fy,38))}"></div></div>
+<div class="abs" style="left:70px;top:520px;width:940px;height:520px;border:5px solid {INK};padding:10px;"><div style="width:920px;height:490px;{photo(fx,cap(fy,38))}"></div></div>
 <div class="abs row" style="left:70px;top:1070px;gap:22px;font-weight:600;font-size:23px;color:#333;white-space:nowrap;">
   <span style="background:{INK};color:#fff;padding:7px 18px 6px;">{CAR}</span>
   <span class="row" style="gap:7px;"><span style="color:{RED};display:flex;">{icon('PIN')}</span>{LOC}</span></div>
@@ -370,7 +375,7 @@ def d34(CAR, LOC, fx, fy):
 <div class="abs row" style="left:360px;top:280px;width:360px;height:96px;background:{CREAM};justify-content:center;">{LOGO_H.format(h=60)}</div>
 <div class="abs" style="left:0;top:402px;width:1080px;text-align:center;font-weight:500;font-size:15px;letter-spacing:7px;text-transform:uppercase;color:{GOLD};">Serah Terima Unit</div>
 <div class="abs" style="left:150px;top:466px;width:780px;height:740px;border:1px solid {GOLD};border-radius:390px 390px 0 0;"></div>
-<div class="abs" style="left:166px;top:482px;width:748px;height:710px;border-radius:374px 374px 0 0;{photo(fx,min(fy,36))}"></div>
+<div class="abs" style="left:166px;top:482px;width:748px;height:710px;border-radius:374px 374px 0 0;{photo(fx,cap(fy,36))}"></div>
 <div class="abs" style="left:0;top:1236px;width:1080px;text-align:center;font-family:'Playfair',Georgia,serif;font-weight:700;font-size:66px;line-height:1.1;color:#fff;">{HEAD1}<br><span style="font-style:italic;color:{GOLD2};">{HEAD2}</span></div>
 <div class="abs" style="left:0;top:1394px;width:1080px;text-align:center;font-weight:500;font-size:20px;letter-spacing:3.6px;text-transform:uppercase;color:#e9e4d8;white-space:nowrap;">{CAR}</div>
 <div class="abs" style="left:0;top:1432px;width:1080px;text-align:center;font-weight:500;font-size:20px;letter-spacing:3.6px;text-transform:uppercase;color:#b9b3a4;">{LOC}</div>

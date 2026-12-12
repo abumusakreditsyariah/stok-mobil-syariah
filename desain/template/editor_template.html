@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Editor Desain Serah Terima – Abu Musa Kredit Syariah</title>
+<meta name="claude:search" content="Editor desain poster serah terima unit mobil: pilih dari 21 model, ganti foto, teks, warna dan logo langsung di browser, lalu unduh sebagai gambar PNG. Mirip aplikasi pembuat poster sederhana (Canva-lite) untuk dealer mobil kredit syariah.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style id="canvascss">
+/*__FONTCSS__*/
+</style>
+<style>
+:root{--red:#E31B23;--green:#8DC63F;--ink:#111111;--dark:#0E0E0E;--yel:#FFD23F;--yel2:#FFE680;--orange:#FF8A00;--blue:#2D7FF9;--gold:#C9B27C;--gold2:#D9C48A;--cream:#F4EFE4;
+  --u-bg:#eeede8;--u-card:#fff;--u-line:#d9d6cc;--u-txt:#1d1d1b;--u-mut:#6b6a63;--u-acc:#E31B23;}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--u-bg);color:var(--u-txt);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+header{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding:12px 18px;background:#fff;border-bottom:1px solid var(--u-line);position:sticky;top:0;z-index:20}
+header h1{font-size:17px;margin:0;font-weight:700}
+header h1 small{display:block;font-weight:500;font-size:12px;color:var(--u-mut)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{border:1px solid var(--u-line);background:#fff;border-radius:8px;padding:8px 14px;cursor:pointer;font-weight:600;font-size:14px}
+.btn:hover{background:#f6f5f1}
+.btn.pri{background:var(--u-acc);border-color:var(--u-acc);color:#fff}
+.btn.pri:hover{background:#c8161d}
+.btn:disabled{opacity:.55;cursor:wait}
+select.btn{padding-right:8px}
+.strip{display:flex;gap:10px;overflow-x:auto;padding:12px 18px;background:#fafaf7;border-bottom:1px solid var(--u-line);scroll-snap-type:x proximity}
+.th{flex:none;width:112px;border:2px solid transparent;border-radius:10px;background:#fff;padding:6px;cursor:pointer;text-align:center;scroll-snap-align:start}
+.th.on{border-color:var(--u-acc)}
+.th .box{width:98px;height:122px;position:relative;overflow:hidden;background:#e4e2db;border-radius:4px;pointer-events:none}
+.th .box>div{position:absolute;left:50%;top:50%;transform-origin:0 0}
+.th b{display:block;font-size:11.5px;line-height:1.25;margin-top:5px;font-weight:600}
+.th span{font-size:10.5px;color:var(--u-mut)}
+.main{display:grid;grid-template-columns:350px minmax(0,1fr);gap:18px;padding:18px;align-items:start;max-width:1500px;margin:0 auto}
+.panel{background:var(--u-card);border:1px solid var(--u-line);border-radius:12px;overflow:hidden}
+.panel details{border-bottom:1px solid var(--u-line)}
+.panel details:last-child{border-bottom:0}
+.panel summary{padding:12px 16px;font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.panel summary::after{content:"▾";color:var(--u-mut)}
+.panel details:not([open]) summary::after{content:"▸"}
+.panel summary::-webkit-details-marker{display:none}
+.sec{padding:2px 16px 16px;display:flex;flex-direction:column;gap:10px}
+.sec label{display:flex;flex-direction:column;gap:3px;font-size:12.5px;font-weight:600;color:var(--u-mut)}
+.sec input[type=text]{border:1px solid var(--u-line);border-radius:7px;padding:8px 10px;font-size:14.5px;color:var(--u-txt);background:#fff;width:100%}
+.sec input[type=text]:focus{outline:2px solid #f3b3b6;border-color:var(--u-acc)}
+.sec input[type=range]{width:100%;accent-color:var(--u-acc)}
+.note{font-size:12.5px;color:var(--u-mut);margin:0}
+.warn{background:#fff6e0;border:1px solid #ecd391;border-radius:8px;padding:8px 10px;font-size:12.5px;color:#5a4710}
+.swatches{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sw{display:flex;align-items:center;gap:8px;border:1px solid var(--u-line);border-radius:8px;padding:5px 8px;font-size:12.5px;font-weight:600;color:var(--u-txt)}
+.sw input{width:30px;height:30px;padding:0;border:0;background:none;cursor:pointer;flex:none}
+.sw.hid{display:none}
+.row2{display:flex;gap:8px;flex-wrap:wrap}
+.drop{border:2px dashed #c9c5b8;border-radius:10px;padding:10px;text-align:center;font-size:13px;color:var(--u-mut);background:#fbfaf6}
+.drop.over{border-color:var(--u-acc);background:#fff1f1}
+.prev{width:100%;height:96px;border-radius:8px;background-size:cover;background-position:center;border:1px solid var(--u-line)}
+.stagewrap{min-width:0;position:sticky;top:78px}
+.stage{background:repeating-conic-gradient(#e2e0d8 0 25%,#ecebe5 0 50%) 0 0/20px 20px;border:1px solid var(--u-line);border-radius:12px;padding:14px;display:flex;justify-content:center;align-items:flex-start;min-height:300px}
+.stage .holder{position:relative;box-shadow:0 6px 28px rgba(0,0,0,.22);background:#fff;flex:none}
+.stage .holder>.scaler{transform-origin:0 0;position:absolute;left:0;top:0}
+.hint{margin:10px 2px 0;font-size:13px;color:var(--u-mut);display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:space-between}
+.hint label{display:flex;gap:6px;align-items:center;cursor:pointer;font-weight:600;color:var(--u-txt)}
+[data-e]{outline-offset:2px;cursor:text}
+.edit [data-e]:hover{outline:2px dashed #2D7FF9}
+.edit [data-e]:focus{outline:2px solid #2D7FF9;background:rgba(45,127,249,.08)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#1d1d1b;color:#fff;padding:10px 16px;border-radius:9px;font-size:14px;z-index:60;max-width:90vw;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:50;display:none;align-items:center;justify-content:center;padding:16px}
+.modal.on{display:flex}
+.modal .card{background:#fff;border-radius:12px;max-width:min(560px,100%);max-height:100%;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.modal img{max-width:100%;max-height:60vh;object-fit:contain;border:1px solid var(--u-line);border-radius:6px;background:#eee}
+@media (max-width:900px){
+  .main{grid-template-columns:minmax(0,1fr);padding:12px}
+  .stagewrap{order:-1;position:static}
+  header{position:static}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Editor Desain Serah Terima<small>Abu Musa Kredit Syariah · semua diproses di browser Anda</small></h1>
+  <div class="acts">
+    <select id="ukuran" class="btn" title="Ukuran file hasil"><option value="1">Ukuran 1× (1080 px)</option><option value="2">Ukuran 2× (tajam)</option></select>
+    <button class="btn pri" id="unduh">Unduh PNG</button>
+    <button class="btn" id="unduhSemua">Unduh semua (ZIP)</button>
+  </div>
+</header>
+
+<div class="strip" id="strip" aria-label="Pilih desain"></div>
+
+<div class="main">
+  <div class="panel" id="panel">
+    <details open><summary>Foto</summary>
+      <div class="sec">
+        <div class="prev" id="prevFoto"></div>
+        <div class="drop" id="drop">Seret foto ke sini, atau pilih dari perangkat
+          <div class="row2" style="justify-content:center;margin-top:8px">
+            <button class="btn" id="pilihFoto" type="button">Pilih foto…</button>
+            <button class="btn" id="fotoContoh" type="button">Pakai foto contoh</button>
+          </div>
+          <input type="file" id="fileFoto" accept="image/*" hidden>
+        </div>
+        <label>Geser foto kiri ↔ kanan <input type="range" id="fx" min="0" max="100"></label>
+        <label>Geser foto atas ↕ bawah <input type="range" id="fy" min="0" max="100"></label>
+        <p class="note">Foto dipotong otomatis mengisi bingkai. Kalau orang/plat terpotong, geser dengan slider.</p>
+        <div class="warn">Pastikan wajah dan plat nomor <b>sudah disamarkan</b> sebelum diunggah. Editor ini tidak menyamarkan apa pun. Foto tidak diunggah ke server mana pun.</div>
+      </div>
+    </details>
+    <details open><summary>Teks</summary>
+      <div class="sec" id="fields"></div>
+    </details>
+    <details open><summary>Warna</summary>
+      <div class="sec">
+        <div class="swatches" id="swatches"></div>
+        <div class="row2"><button class="btn" id="resetWarna" type="button">Kembalikan warna asli</button></div>
+        <p class="note">Hanya warna yang dipakai desain terpilih yang ditampilkan.</p>
+      </div>
+    </details>
+    <details><summary>Logo</summary>
+      <div class="sec">
+        <p class="note">Logo Abu Musa sudah terpasang. Ganti hanya jika punya versi baru (PNG transparan; teks hitam cocok untuk latar putih).</p>
+        <div class="row2">
+          <button class="btn" id="pilihLogo" type="button">Ganti logo horizontal…</button>
+          <button class="btn" id="pilihLogoV" type="button">Ganti logo vertikal…</button>
+          <button class="btn" id="resetLogo" type="button">Logo asli</button>
+        </div>
+        <input type="file" id="fileLogo" accept="image/*" hidden>
+      </div>
+    </details>
+  </div>
+
+  <div class="stagewrap">
+    <div class="stage" id="stage"><div class="holder" id="holder"><div class="scaler" id="scaler"></div></div></div>
+    <div class="hint">
+      <span id="info"></span>
+      <label><input type="checkbox" id="editMode" checked> Klik teks di gambar untuk mengubahnya langsung</label>
+      <button class="btn" id="resetEdit" type="button">Batalkan edit langsung (desain ini)</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="modal"><div class="card">
+  <b id="mTitle">Gambar siap</b>
+  <p class="note" id="mNote"></p>
+  <img id="mImg" alt="Hasil desain">
+  <div class="row2"><a class="btn pri" id="mLink" download="desain.png" style="text-decoration:none">Unduh</a><button class="btn" id="mTutup" type="button">Tutup</button></div>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+const DESAIN = __DESAIN__;
+const ASET = __ASET__;
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+/* ---------- state ---------- */
+const DEF_VALS = {CAR:'Honda Freed S 1.5 AT 2014', LOC:'Bintaro – Jakarta Selatan', H1:'Alhamdulillah,', H2:'akad kredit syariah',
+  LABEL:'Serah Terima Unit', STIKER:'SELAMAT!', WA:'0877-4167-2766', IG:'@abumusakreditsyariah', FB:'Abu Musa Kredit Syariah', WEB:'abumusa.co.id'};
+const FIELDS = [
+  ['CAR','Nama unit (mobil, varian, tahun)',['CAR']],
+  ['LOC','Lokasi serah terima',['LOC']],
+  ['H1','Judul baris 1',['H1','H1U']],
+  ['H2','Judul baris 2',['H2']],
+  ['LABEL','Label kecil di atas',['LABEL']],
+  ['STIKER','Teks stiker bintang',['STIKER']],
+  ['WA','Nomor WhatsApp',['WA']],
+  ['IG','Instagram',['IG']],
+  ['FB','Facebook',['FB']],
+  ['WEB','Website',['WEB']],
+];
+const S = {
+  id: '20', vals: {...DEF_VALS}, colors: {...ASET.warna}, fx: 50, fy: 35,
+  photoBlob: null, photoData: null, photoUrl: null,
+  logoH: null, logoV: null, // {blob, data, url}
+  over: {}, // id -> {idx: html}
+};
+try{
+  const sv = JSON.parse(localStorage.getItem('editor-abumusa-v1')||'null');
+  if(sv){ Object.assign(S.vals, sv.vals||{}); Object.assign(S.colors, sv.colors||{}); if(sv.id && DESAIN.some(d=>d.id===sv.id)) S.id=sv.id; if(typeof sv.fx==='number') S.fx=sv.fx; if(typeof sv.fy==='number') S.fy=sv.fy; }
+}catch(e){}
+function simpan(){ try{ localStorage.setItem('editor-abumusa-v1', JSON.stringify({vals:S.vals,colors:S.colors,id:S.id,fx:S.fx,fy:S.fy})); }catch(e){} }
+
+/* ---------- aset: base64 -> blob ---------- */
+function b64blob(b64, type){ const bin = atob(b64), u = new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) u[i]=bin.charCodeAt(i); return new Blob([u],{type}); }
+const toData = blob => new Promise((ok,no)=>{ const r=new FileReader(); r.onload=()=>ok(r.result); r.onerror=no; r.readAsDataURL(blob); });
+function setAsset(kind, blob, data){
+  const cur = S[kind]; if(cur && cur.url) URL.revokeObjectURL(cur.url);
+  S[kind] = {blob, data, url: URL.createObjectURL(blob)};
+}
+const LOGO_ASLI = {};
+async function initAssets(){
+  const lh = b64blob(ASET.logoH,'image/png'), lv = b64blob(ASET.logoV,'image/png');
+  LOGO_ASLI.h = {blob: lh, data: 'data:image/png;base64,'+ASET.logoH};
+  LOGO_ASLI.v = {blob: lv, data: 'data:image/png;base64,'+ASET.logoV};
+  setAsset('logoH', lh, LOGO_ASLI.h.data); setAsset('logoV', lv, LOGO_ASLI.v.data);
+  setAsset('photo', b64blob(ASET.foto,'image/jpeg'), 'data:image/jpeg;base64,'+ASET.foto);
+}
+function S_photo(){ return S.photo; }
+
+/* ---------- render ---------- */
+const TOKEN_RE = /@@([A-Z0-9]+)@@/g;
+function h1u(){ let t = S.vals.H1.trim().toUpperCase(); return /[,.;:]$/.test(t) ? t.slice(0,-1)+'!' : t; }
+function fill(html, useData){
+  const v = S.vals;
+  const map = {CAR:esc(v.CAR), LOC:esc(v.LOC), H1:esc(v.H1), H2:esc(v.H2), H1U:esc(h1u()), STIKER:esc(v.STIKER), LABEL:esc(v.LABEL),
+    WA:esc(v.WA), IG:esc(v.IG), FB:esc(v.FB), WEB:esc(v.WEB), FX:S.fx, FY:S.fy,
+    LOGOH: useData ? S.logoH.data : S.logoH.url, LOGOV: useData ? S.logoV.data : S.logoV.url};
+  return html.replace(TOKEN_RE, (m,k)=> k in map ? map[k] : m);
+}
+function colorVars(){ return Object.entries(S.colors).map(([k,c])=>`--${k}:${c}`).join(';'); }
+function leaves(root){
+  const out = [];
+  root.querySelectorAll('*').forEach(el=>{
+    if(el.closest('svg')) return;
+    for(const n of el.childNodes){ if(n.nodeType===3 && n.nodeValue.trim()){ out.push(el); return; } }
+  });
+  return out;
+}
+function applyOver(root, id){
+  const o = S.over[id]; const L = leaves(root);
+  L.forEach((el,i)=>{ el.dataset.e = i; if(o && o[i]!==undefined) el.innerHTML = o[i]; });
+  return L;
+}
+function mountInto(el, d, scale, opt){
+  el.innerHTML = '';
+  const c = document.createElement('div');
+  c.className = 'canvas';
+  c.style.cssText = `width:${d.w}px;height:${d.h}px;`;
+  c.innerHTML = fill(d.html, false);
+  applyOver(c, d.id);
+  if(!opt || !opt.edit) c.querySelectorAll('[data-e]').forEach(x=>x.removeAttribute('data-e'));
+  el.style.transform = `scale(${scale})`;
+  el.style.width = d.w+'px'; el.style.height = d.h+'px';
+  el.appendChild(c);
+  return c;
+}
+function applyRootVars(){
+  const r = document.documentElement.style;
+  for(const [k,c] of Object.entries(S.colors)) r.setProperty('--'+k, c);
+  r.setProperty('--photo', `url("${S.photo.url}")`);
+}
+
+/* tampilan utama */
+let stageScale = 1;
+function cur(){ return DESAIN.find(d=>d.id===S.id); }
+function fitScale(d){
+  const st = $('#stage'); const aw = st.clientWidth - 28;
+  const ah = Math.max(window.innerHeight*0.68, 380);
+  return Math.min(aw/d.w, ah/d.h, 1.2);
+}
+function renderMain(){
+  const d = cur(); stageScale = fitScale(d);
+  const holder = $('#holder');
+  holder.style.width = Math.round(d.w*stageScale)+'px'; holder.style.height = Math.round(d.h*stageScale)+'px';
+  const c = mountInto($('#scaler'), d, stageScale, {edit:true});
+  $('#stage').classList.toggle('edit', $('#editMode').checked);
+  c.querySelectorAll('[data-e]').forEach(el=>{
+    if($('#editMode').checked){
+      try{ el.contentEditable = 'plaintext-only'; if(el.contentEditable!=='plaintext-only') el.contentEditable='true'; }catch(e){ el.contentEditable='true'; }
+    }
+    el.spellcheck = false;
+    el.addEventListener('keydown', e=>{ if(e.key==='Enter'){ e.preventDefault(); el.blur(); } });
+    el.addEventListener('paste', e=>{ e.preventDefault(); const t=(e.clipboardData||window.clipboardData).getData('text').replace(/\s+/g,' '); document.execCommand('insertText', false, t); });
+    el.addEventListener('input', ()=>{ (S.over[d.id] = S.over[d.id]||{})[el.dataset.e] = el.innerHTML; schedThumbs(); });
+  });
+  $('#info').textContent = `${d.id} · ${d.nama} · ${d.w}×${d.h} px (${d.rasio})`;
+  $('#resetEdit').style.display = S.over[d.id] && Object.keys(S.over[d.id]).length ? '' : 'none';
+}
+let tmr = null;
+function schedThumbs(){ clearTimeout(tmr); tmr = setTimeout(renderThumbs, 220); }
+function renderThumbs(){
+  DESAIN.forEach(d=>{
+    const box = document.querySelector(`.th[data-id="${d.id}"] .box>div`);
+    if(!box) return;
+    const s = Math.min(98/d.w, 122/d.h);
+    mountInto(box, d, s, {edit:false});
+    box.style.marginLeft = (-d.w*s/2)+'px'; box.style.marginTop = (-d.h*s/2)+'px';
+    box.style.left='50%'; box.style.top='50%';
+  });
+}
+function buildStrip(){
+  const st = $('#strip'); st.innerHTML = '';
+  DESAIN.forEach(d=>{
+    const b = document.createElement('button');
+    b.type='button'; b.className='th'; b.dataset.id = d.id;
+    b.innerHTML = `<div class="box"><div></div></div><b>${esc(d.id)} · ${esc(d.nama)}</b><span>${esc(d.rasio)}</span>`;
+    b.addEventListener('click', ()=>pilih(d.id));
+    st.appendChild(b);
+  });
+}
+function pilih(id){
+  S.id = id; simpan();
+  document.querySelectorAll('.th').forEach(t=>t.classList.toggle('on', t.dataset.id===id));
+  const t = document.querySelector(`.th[data-id="${id}"]`); if(t) t.scrollIntoView({block:'nearest', inline:'center', behavior:'smooth'});
+  syncFields(); syncSwatches(); renderMain();
+}
+
+/* ---------- panel: teks ---------- */
+function buildFields(){
+  const box = $('#fields'); box.innerHTML = '';
+  FIELDS.forEach(([k,label,toks])=>{
+    const l = document.createElement('label'); l.dataset.k = k; l.innerHTML = `${esc(label)}<input type="text" id="f_${k}" autocomplete="off">`;
+    box.appendChild(l);
+    const inp = l.querySelector('input'); inp.value = S.vals[k];
+    inp.addEventListener('input', ()=>{
+      S.vals[k] = inp.value; delete S.over[S.id]; simpan(); renderMain(); schedThumbs();
+    });
+  });
+  const p = document.createElement('p'); p.className='note';
+  p.textContent = 'Kolom yang tidak dipakai desain terpilih disembunyikan. Teks lain di gambar bisa diklik langsung.';
+  box.appendChild(p);
+}
+function syncFields(){
+  const d = cur();
+  FIELDS.forEach(([k,,toks])=>{
+    const l = document.querySelector(`#fields label[data-k="${k}"]`);
+    l.style.display = toks.some(t=>d.html.includes(`@@${t}@@`)) ? '' : 'none';
+  });
+}
+
+/* ---------- panel: warna ---------- */
+function buildSwatches(){
+  const box = $('#swatches'); box.innerHTML='';
+  for(const k of Object.keys(ASET.warna)){
+    const l = document.createElement('label'); l.className='sw'; l.dataset.k=k;
+    l.innerHTML = `<input type="color" id="c_${k}"><span>${esc(ASET.labelWarna[k])}</span>`;
+    const inp = l.querySelector('input'); inp.value = S.colors[k];
+    inp.addEventListener('input', ()=>{ S.colors[k]=inp.value; applyRootVars(); simpan(); });
+    box.appendChild(l);
+  }
+}
+function syncSwatches(){
+  const d = cur();
+  document.querySelectorAll('#swatches .sw').forEach(l=>{
+    const k = l.dataset.k; l.classList.toggle('hid', !d.html.includes(`var(--${k})`));
+    l.querySelector('input').value = S.colors[k];
+  });
+}
+$('#resetWarna').addEventListener('click', ()=>{ S.colors = {...ASET.warna}; applyRootVars(); syncSwatches(); simpan(); });
+
+/* ---------- panel: foto ---------- */
+function updPrev(){ $('#prevFoto').style.backgroundImage = `url("${S.photo.url}")`; }
+async function muatFoto(file){
+  if(!file) return;
+  if(!/^image\//.test(file.type) && !/\.(jpe?g|png|webp|gif|bmp)$/i.test(file.name)){ toast('File itu bukan gambar.'); return; }
+  const u = URL.createObjectURL(file);
+  try{
+    const img = new Image(); img.src = u; await img.decode();
+    const max = 2200, k = Math.min(1, max/Math.max(img.naturalWidth, img.naturalHeight));
+    const c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth*k); c.height = Math.round(img.naturalHeight*k);
+    const x = c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,c.width,c.height); x.drawImage(img,0,0,c.width,c.height);
+    const blob = await new Promise(r=>c.toBlob(r,'image/jpeg',0.92));
+    setAsset('photo', blob, c.toDataURL('image/jpeg',0.92));
+    applyRootVars(); updPrev(); renderMain(); renderThumbs();
+    toast('Foto diganti.');
+  }catch(e){ toast('Foto tidak bisa dibuka. Pakai JPG atau PNG (bukan HEIC).'); }
+  finally{ URL.revokeObjectURL(u); }
+}
+$('#pilihFoto').addEventListener('click', ()=>$('#fileFoto').click());
+$('#fileFoto').addEventListener('change', e=>{ muatFoto(e.target.files[0]); e.target.value=''; });
+$('#fotoContoh').addEventListener('click', ()=>{ setAsset('photo', b64blob(ASET.foto,'image/jpeg'), 'data:image/jpeg;base64,'+ASET.foto); applyRootVars(); updPrev(); renderThumbs(); toast('Foto contoh dipakai.'); });
+['fx','fy'].forEach(k=>{
+  const el = $('#'+k); el.value = S[k];
+  el.addEventListener('input', ()=>{ S[k] = +el.value; simpan(); renderMain(); schedThumbs(); });
+});
+function dropTarget(el){
+  ['dragenter','dragover'].forEach(ev=>el.addEventListener(ev, e=>{ e.preventDefault(); el.classList.add('over'); }));
+  ['dragleave','drop'].forEach(ev=>el.addEventListener(ev, e=>{ e.preventDefault(); el.classList.remove('over'); }));
+  el.addEventListener('drop', e=>{ const f = e.dataTransfer && e.dataTransfer.files[0]; if(f) muatFoto(f); });
+}
+dropTarget($('#drop')); dropTarget($('#stage'));
+
+/* ---------- panel: logo ---------- */
+let logoTarget = 'logoH';
+$('#pilihLogo').addEventListener('click', ()=>{ logoTarget='logoH'; $('#fileLogo').click(); });
+$('#pilihLogoV').addEventListener('click', ()=>{ logoTarget='logoV'; $('#fileLogo').click(); });
+$('#fileLogo').addEventListener('change', async e=>{
+  const f = e.target.files[0]; e.target.value=''; if(!f) return;
+  try{ setAsset(logoTarget, f, await toData(f)); renderMain(); renderThumbs(); toast('Logo diganti.'); }catch(err){ toast('Logo tidak bisa dibuka.'); }
+});
+$('#resetLogo').addEventListener('click', ()=>{ setAsset('logoH', LOGO_ASLI.h.blob, LOGO_ASLI.h.data); setAsset('logoV', LOGO_ASLI.v.blob, LOGO_ASLI.v.data); renderMain(); renderThumbs(); });
+
+$('#editMode').addEventListener('change', renderMain);
+$('#resetEdit').addEventListener('click', ()=>{ delete S.over[S.id]; renderMain(); renderThumbs(); });
+
+/* ---------- ekspor PNG ---------- */
+function exportSVG(d, withData){
+  const c = document.createElement('div');
+  c.className = 'canvas';
+  c.setAttribute('style', `width:${d.w}px;height:${d.h}px;${colorVars()};--photo:url("${S.photo.data}");`);
+  c.innerHTML = fill(d.html, true);
+  applyOver(c, d.id);
+  c.querySelectorAll('[data-e]').forEach(x=>x.removeAttribute('data-e'));
+  const xml = new XMLSerializer().serializeToString(c);
+  const css = document.getElementById('canvascss').textContent.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${d.w}" height="${d.h}"><foreignObject x="0" y="0" width="${d.w}" height="${d.h}"><div xmlns="http://www.w3.org/1999/xhtml"><style>${css}</style>${xml}</div></foreignObject></svg>`;
+}
+async function renderPNG(d, k){
+  const svg = exportSVG(d);
+  const img = new Image();
+  img.decoding = 'sync';
+  const url = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  img.src = url;
+  await img.decode();
+  try{ await document.fonts.ready; }catch(e){}
+  // render sekali dulu agar font/gambar di dalam SVG termuat, lalu gambar ulang
+  const cv = document.createElement('canvas'); cv.width = d.w*k; cv.height = d.h*k;
+  const x = cv.getContext('2d');
+  x.drawImage(img, 0, 0, cv.width, cv.height);
+  await new Promise(r=>setTimeout(r, 120));
+  x.clearRect(0,0,cv.width,cv.height); x.drawImage(img, 0, 0, cv.width, cv.height);
+  return await new Promise((ok,no)=>cv.toBlob(b=>b?ok(b):no(new Error('toBlob gagal')), 'image/png'));
+}
+function namaFile(d){
+  const unit = (S.vals.CAR||'unit').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40) || 'unit';
+  return `${d.id}-${d.nama.toLowerCase().replace(/\s+/g,'-')}-${unit}.png`;
+}
+
+let dlPromise = null;
+function getDl(){
+  if(!dlPromise) dlPromise = (async()=>{ try{ return (window.claude && claude.use) ? await claude.use('downloads') : null; }catch(e){ return null; } })();
+  return dlPromise;
+}
+async function simpanBerkas(name, blob){
+  const dl = await Promise.race([getDl(), new Promise(r=>setTimeout(()=>r(null), 2500))]);
+  if(dl && dl.save){
+    try{ await dl.save({filename:name, data:blob}); return true; }
+    catch(e){ console.warn('save ditolak', e); }
+  }
+  tampilModal(name, blob);
+  return false;
+}
+let modalUrl = null;
+function tampilModal(name, blob){
+  if(modalUrl) URL.revokeObjectURL(modalUrl);
+  modalUrl = URL.createObjectURL(blob);
+  $('#mImg').src = modalUrl; $('#mLink').href = modalUrl; $('#mLink').download = name;
+  $('#mNote').textContent = 'Kalau tombol Unduh tidak bekerja di sini: klik kanan gambar (di HP: tekan lama) lalu pilih "Simpan gambar".';
+  $('#modal').classList.add('on');
+}
+$('#mTutup').addEventListener('click', ()=>$('#modal').classList.remove('on'));
+$('#modal').addEventListener('click', e=>{ if(e.target.id==='modal') $('#modal').classList.remove('on'); });
+
+function crcTable(){ const t = new Uint32Array(256); for(let n=0;n<256;n++){ let c=n; for(let k=0;k<8;k++) c = c&1 ? 0xEDB88320^(c>>>1) : c>>>1; t[n]=c>>>0; } return t; }
+const CRC = crcTable();
+function crc32(u){ let c=0xFFFFFFFF; for(let i=0;i<u.length;i++) c = CRC[(c^u[i])&255]^(c>>>8); return (c^0xFFFFFFFF)>>>0; }
+function zip(files){ // files: [{name, data:Uint8Array}] tanpa kompresi (PNG sudah terkompresi)
+  const enc = new TextEncoder(), parts = [], cen = []; let off = 0;
+  const d = new Date(), dt = ((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate(), tm = (d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1);
+  for(const f of files){
+    const nm = enc.encode(f.name), crc = crc32(f.data), n = f.data.length;
+    const lh = new DataView(new ArrayBuffer(30)); lh.setUint32(0,0x04034b50,true); lh.setUint16(4,20,true); lh.setUint16(6,0x0800,true); lh.setUint16(8,0,true);
+    lh.setUint16(10,tm,true); lh.setUint16(12,dt,true); lh.setUint32(14,crc,true); lh.setUint32(18,n,true); lh.setUint32(22,n,true); lh.setUint16(26,nm.length,true); lh.setUint16(28,0,true);
+    parts.push(new Uint8Array(lh.buffer), nm, f.data);
+    const ch = new DataView(new ArrayBuffer(46)); ch.setUint32(0,0x02014b50,true); ch.setUint16(4,20,true); ch.setUint16(6,20,true); ch.setUint16(8,0x0800,true); ch.setUint16(10,0,true);
+    ch.setUint16(12,tm,true); ch.setUint16(14,dt,true); ch.setUint32(16,crc,true); ch.setUint32(20,n,true); ch.setUint32(24,n,true); ch.setUint16(28,nm.length,true); ch.setUint32(42,off,true);
+    cen.push(new Uint8Array(ch.buffer), nm);
+    off += 30 + nm.length + n;
+  }
+  const cdSize = cen.reduce((a,b)=>a+b.length,0);
+  const end = new DataView(new ArrayBuffer(22)); end.setUint32(0,0x06054b50,true); end.setUint16(8,files.length,true); end.setUint16(10,files.length,true); end.setUint32(12,cdSize,true); end.setUint32(16,off,true);
+  return new Blob([...parts, ...cen, new Uint8Array(end.buffer)], {type:'application/zip'});
+}
+
+function lock(on){ ['#unduh','#unduhSemua'].forEach(s=>$(s).disabled = on); }
+$('#unduh').addEventListener('click', async ()=>{
+  lock(true);
+  try{ const d = cur(); const b = await renderPNG(d, +$('#ukuran').value); const ok = await simpanBerkas(namaFile(d), b); if(ok) toast('Tersimpan: '+namaFile(d)); }
+  catch(e){ console.error(e); toast('Gagal membuat PNG: '+(e.message||e)); }
+  finally{ lock(false); }
+});
+$('#unduhSemua').addEventListener('click', async ()=>{
+  lock(true);
+  try{
+    const files = [];
+    for(let i=0;i<DESAIN.length;i++){
+      const d = DESAIN[i]; toast(`Membuat ${i+1}/${DESAIN.length}…`);
+      const b = await renderPNG(d, +$('#ukuran').value);
+      files.push({name:namaFile(d), data:new Uint8Array(await b.arrayBuffer())});
+      await new Promise(r=>setTimeout(r,10));
+    }
+    const z = zip(files); const ok = await simpanBerkas('desain-abu-musa.zip', z);
+    if(ok) toast('ZIP tersimpan.');
+  }catch(e){ console.error(e); toast('Gagal: '+(e.message||e)); }
+  finally{ lock(false); }
+});
+
+/* ---------- util ---------- */
+let tt = null;
+function toast(m){ const t=$('#toast'); t.textContent=m; t.classList.add('on'); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove('on'), 2600); }
+document.addEventListener('keydown', e=>{
+  if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) || document.activeElement.isContentEditable) return;
+  const i = DESAIN.findIndex(d=>d.id===S.id);
+  if(e.key==='ArrowRight' && i<DESAIN.length-1) pilih(DESAIN[i+1].id);
+  if(e.key==='ArrowLeft' && i>0) pilih(DESAIN[i-1].id);
+});
+let rz = null;
+window.addEventListener('resize', ()=>{ clearTimeout(rz); rz = setTimeout(renderMain, 150); });
+
+/* ---------- mulai ---------- */
+(async function(){
+  await initAssets();
+  applyRootVars(); updPrev();
+  buildStrip(); buildFields(); buildSwatches();
+  try{ await document.fonts.ready; }catch(e){}
+  pilih(S.id);
+  renderThumbs();
+  getDl();
+  window.__siap = true;
+})();
+</script>
+</body>
+</html>
